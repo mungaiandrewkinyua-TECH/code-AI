@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pricing Card Checkpoint Submission</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f7f7;
+  padding: 20px;
+  line-height: 1.5;
+}
+
+/* Section layout styles */
+.section {
+  background: #ffffff;
+  padding: 20px;
+  margin-bottom: 40px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+h1 {
+  text-align: center;
+}
+pre {
+  background: #eee;
+  padding: 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+</style>
+</head>
+<body>
+
+<h1>Pricing Card – Before & After (Checkpoint Submission)</h1>
+
+<!-- ======================================= -->
+<!--        BEFORE (BROKEN) CODE             -->
+<!-- ======================================= -->
+<div class="section">
+<h2>BEFORE (Broken Code)</h2>
+<pre>
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;style&gt;
+.pricing {
+width: 300px;
+margin: auto;
+background-color: #fff;
+box-shdow: 0 0 10px #ccc;
+padding: 10px;
+text-align: left;
+}
+
+.title {
+font-size: 22px;
+font-weight: bold;
+}
+
+.price {
+font-size: 18px;
+color: green;
+}
+
+.features {
+list-style: none;
+padding-left: 0;
+}
+
+.features li {
+padding: 4px;
+border-bottom: 1px solid #eee;
+}
+
+.btn {
+background: blue;
+color: white;
+padding: 10px 20px;
+border: none;
+margin-top: 10px;
+}
+
+.btn:hover {
+background: darkblue;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div class="pricing"&gt;
+&lt;h2 class="title"&gt;Basic Plan&lt;h2&gt;
+&lt;p class="price"&gt;$9.99 /month&lt;/p&gt;
+
+&lt;ul class="features"&gt;
+&lt;li&gt;1 GB Storage&lt;/li&gt;
+&lt;li&gt;Basic Support&lt;/li&gt;
+&lt;li&gt;All Core Features&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;button class="btn"&gt;Start Trial&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+</div>
+
+<!-- ======================================= -->
+<!--         AFTER (FIXED + REFACTORED)      -->
+<!-- ======================================= -->
+<div class="section">
+<h2>AFTER (Fixed + Refactored Component)</h2>
+
+<pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;style&gt;
+.card {
+  width: 320px;
+  margin: 20px auto;
+  background: #fff;
+  box-shadow: 0 0 12px rgba(0,0,0,0.15);
+  padding: 20px;
+  border-radius: 10px;
+  text-align: left;
+  font-family: Arial, sans-serif;
+}
+
+.card-title {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.card-price {
+  font-size: 18px;
+  color: green;
+  margin-bottom: 12px;
+}
+
+.card-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 15px 0;
+}
+
+.card-features li {
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.card-btn {
+  background: blue;
+  color: #fff;
+  padding: 10px 18px;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  width: 100%;
+  font-size: 16px;
+  transition: 0.2s ease;
+}
+
+.card-btn:hover {
+  background: darkblue;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div id="app"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+function Card(title, price, features) {
+  return `
+    &lt;div class="card"&gt;
+      &lt;h2 class="card-title"&gt;${title}&lt;/h2&gt;
+      &lt;p class="card-price"&gt;${price}&lt;/p&gt;
+      &lt;ul class="card-features"&gt;
+        ${features.map(f =&gt; `&lt;li&gt;${f}&lt;/li&gt;`).join("")}
+      &lt;/ul&gt;
+      &lt;button class="card-btn"&gt;Start Trial&lt;/button&gt;
+    &lt;/div&gt;
+  `;
+}
+
+document.getElementById("app").innerHTML = Card(
+  "Basic Plan",
+  "$9.99 / month",
+  ["1 GB Storage", "Basic Support", "All Core Features"]
+);
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+</div>
+
+<!-- ======================================= -->
+<!--         PROMPT USED                     -->
+<!-- ======================================= -->
+<div class="section">
+<h2>AI Prompt Used</h2>
+<pre>
+Here is a broken pricing card component. Fix all layout issues, correct any HTML/CSS errors, make it responsive, and refactor it into a reusable component function called Card(title, price, features). Return clean final code.
+</pre>
+</div>
+
+</body>
+</html>
